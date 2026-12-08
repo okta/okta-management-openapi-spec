@@ -10,7 +10,7 @@ info:
   license:
     name: Apache-2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 2026.44.0
+  version: 2026.48.0
   x-logo:
     url: logo.svg
     backgroundColor: transparent
@@ -4708,8 +4708,7 @@ paths:
     get:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: List all custom AAGUIDs
       description: |-
         Lists all custom Authenticator Attestation Global Unique Identifiers (AAGUIDs) in the org
@@ -4738,8 +4737,7 @@ paths:
     post:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: Create a custom AAGUID
       description: Creates a custom AAGUID for the Passkey (FIDO2 WebAuthn) authenticator
       operationId: createCustomAAGUID
@@ -4774,8 +4772,7 @@ paths:
     get:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: Retrieve a custom AAGUID
       description: Retrieves a custom AAGUID
       operationId: getCustomAAGUID
@@ -4801,8 +4798,7 @@ paths:
     put:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: Replace a custom AAGUID
       description: Replaces a custom AAGUID for the specified Passkey (FIDO2 WebAuthn) authenticator
       operationId: replaceCustomAAGUID
@@ -4833,8 +4829,7 @@ paths:
     patch:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: Update a custom AAGUID
       description: Updates the properties of a custom AAGUID by the `authenticatorId` and `aaguid` ID
       operationId: updateCustomAAGUID
@@ -4868,8 +4863,7 @@ paths:
     delete:
       x-okta-lifecycle:
         lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
+        isGenerallyAvailable: true
       summary: Delete a custom AAGUID
       description: |-
         Deletes a custom AAGUID
@@ -9885,7 +9879,7 @@ paths:
       tags:
         - Device
       x-okta-lifecycle:
-        lifecycle: EA
+        lifecycle: LIMITED_GA
         isGenerallyAvailable: false
         SKUs:
           - Okta Identity Engine
@@ -9926,7 +9920,7 @@ paths:
       tags:
         - Device
       x-okta-lifecycle:
-        lifecycle: EA
+        lifecycle: LIMITED_GA
         isGenerallyAvailable: false
         SKUs:
           - Okta Identity Engine
@@ -14263,119 +14257,6 @@ paths:
         lifecycle: GA
         isGenerallyAvailable: false
         SKUs: []
-  /api/v1/identity-sources/{identitySourceId}/sessions:
-    parameters:
-      - $ref: '#/components/parameters/pathIdentitySourceId'
-    get:
-      summary: List all identity source sessions
-      description: Lists all identity source sessions for the given identity source instance
-      operationId: listIdentitySourceSessions
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/IdentitySourceSession'
-        '403':
-          $ref: '#/components/responses/ErrorAccessDenied403'
-        '404':
-          $ref: '#/components/responses/ErrorResourceNotFound404'
-        '429':
-          $ref: '#/components/responses/ErrorTooManyRequests429'
-      security:
-        - apiToken: []
-        - oauth2:
-            - okta.identitySources.read
-      tags:
-        - IdentitySource
-      x-okta-lifecycle:
-        lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
-    post:
-      summary: Create an identity source session
-      description: Creates an identity source session for the given identity source instance
-      operationId: createIdentitySourceSession
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdentitySourceSession'
-        '403':
-          $ref: '#/components/responses/ErrorAccessDenied403'
-        '404':
-          $ref: '#/components/responses/ErrorResourceNotFound404'
-        '429':
-          $ref: '#/components/responses/ErrorTooManyRequests429'
-      security:
-        - apiToken: []
-        - oauth2:
-            - okta.identitySources.manage
-      tags:
-        - IdentitySource
-      x-okta-lifecycle:
-        lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
-  /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}:
-    parameters:
-      - $ref: '#/components/parameters/pathIdentitySourceId'
-      - $ref: '#/components/parameters/pathIdentitySourceSessionId'
-    get:
-      summary: Retrieve an identity source session
-      description: Retrieves an identity source session for a given identity source ID and session ID
-      operationId: getIdentitySourceSession
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdentitySourceSession'
-        '403':
-          $ref: '#/components/responses/ErrorAccessDenied403'
-        '404':
-          $ref: '#/components/responses/ErrorResourceNotFound404'
-        '429':
-          $ref: '#/components/responses/ErrorTooManyRequests429'
-      security:
-        - apiToken: []
-        - oauth2:
-            - okta.identitySources.read
-      tags:
-        - IdentitySource
-      x-okta-lifecycle:
-        lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
-    delete:
-      summary: Delete an identity source session
-      description: Deletes an identity source session for a given identity source ID and session Id
-      operationId: deleteIdentitySourceSession
-      responses:
-        '204':
-          description: No Content
-        '403':
-          $ref: '#/components/responses/ErrorAccessDenied403'
-        '404':
-          $ref: '#/components/responses/ErrorResourceNotFound404'
-        '429':
-          $ref: '#/components/responses/ErrorTooManyRequests429'
-      security:
-        - apiToken: []
-        - oauth2:
-            - okta.identitySources.manage
-      tags:
-        - IdentitySource
-      x-okta-lifecycle:
-        lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
   /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-delete:
     parameters:
       - $ref: '#/components/parameters/pathIdentitySourceId'
@@ -14564,37 +14445,6 @@ paths:
           description: Accepted
         '400':
           $ref: '#/components/responses/ErrorApiValidationFailed400'
-        '403':
-          $ref: '#/components/responses/ErrorAccessDenied403'
-        '404':
-          $ref: '#/components/responses/ErrorResourceNotFound404'
-        '429':
-          $ref: '#/components/responses/ErrorTooManyRequests429'
-      security:
-        - apiToken: []
-        - oauth2:
-            - okta.identitySources.manage
-      tags:
-        - IdentitySource
-      x-okta-lifecycle:
-        lifecycle: GA
-        isGenerallyAvailable: false
-        SKUs: []
-  /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/start-import:
-    parameters:
-      - $ref: '#/components/parameters/pathIdentitySourceId'
-      - $ref: '#/components/parameters/pathIdentitySourceSessionId'
-    post:
-      summary: Start the import from the identity source
-      description: Starts the import from the identity source described by the uploaded bulk operations
-      operationId: startImportFromIdentitySource
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdentitySourceSession'
         '403':
           $ref: '#/components/responses/ErrorAccessDenied403'
         '404':
@@ -25833,7 +25683,6 @@ paths:
     parameters:
       - $ref: '#/components/parameters/IntegrationCapabilityStatus'
   /integrations/api/v1/submissions/logo: {}
-  /integrations/api/v1/submissions/logo/default: {}
   /integrations/api/v1/submissions/{submissionId}:
     parameters:
       - $ref: '#/components/parameters/pathSubmissionId'
